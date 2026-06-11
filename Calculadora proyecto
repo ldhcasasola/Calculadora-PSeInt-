@@ -1,0 +1,318 @@
+Algoritmo ProyectoFinal
+	
+	Definir opcion Como Entero
+	Definir num1,num2,resultado Como Real
+	Definir filas,columnas,i,j Como Entero
+	Definir suma,resultadoR Como Entero
+	Definir n,fila,impares,contador Como Entero
+	Definir num,mayor,menor,arriba,abajo Como Entero
+	Definir promedio,sumaE Como Real
+	
+	Dimension matriz[100,100]
+	Dimension A[100,100]
+	Dimension B[100,100]
+	Dimension C[100,100]
+	Dimension numeros[100]
+	
+	Repetir
+		
+		Escribir ""
+		Escribir "============================="
+		Escribir "   CALCULADORA PROYECTO   "
+		Escribir "============================="
+		Escribir "1. Suma"
+		Escribir "2. Resta"
+		Escribir "3. Multiplicacion"
+		Escribir "4. Division"
+		Escribir "5. Sumar valores de matriz"
+		Escribir "6. Restar valores de matriz"
+		Escribir "7. Suma de matrices"
+		Escribir "8. Resta de matrices"
+		Escribir "9. Triangulo con numeros"
+		Escribir "10. Rectangulo con asteriscos"
+		Escribir "11. Estadisticas"
+		Escribir "0. Salir"
+		Leer opcion
+		
+		Segun opcion Hacer
+			
+			1:
+				Escribir "Primer numero:"
+				Leer num1
+				Escribir "Segundo numero:"
+				Leer num2
+				
+				resultado <- num1 + num2
+				
+				Escribir "Resultado: ", resultado
+				
+			2:
+				Escribir "Primer numero:"
+				Leer num1
+				Escribir "Segundo numero:"
+				Leer num2
+				
+				resultado <- num1 - num2
+				
+				Escribir "Resultado: ", resultado
+				
+			3:
+				Escribir "Primer numero:"
+				Leer num1
+				Escribir "Segundo numero:"
+				Leer num2
+				
+				resultado <- num1 * num2
+				
+				Escribir "Resultado: ", resultado
+				
+			4:
+				Escribir "Dividendo:"
+				Leer num1
+				Escribir "Divisor:"
+				Leer num2
+				
+				Si num2 <> 0 Entonces
+					resultado <- num1 / num2
+					Escribir "Resultado: ", resultado
+				SiNo
+					Escribir "Error: no se puede dividir entre cero :[ "
+				FinSi
+				
+			5:
+				Escribir "Filas:"
+				Leer filas
+				Escribir "Columnas:"
+				Leer columnas
+				
+				suma <- 0
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Escribir "Valor [",i,",",j,"]:"
+						Leer matriz[i,j]
+						suma <- suma + matriz[i,j]
+					FinPara
+				FinPara
+				
+				Escribir "Suma total = ", suma
+				
+			6:
+				Escribir "Filas:"
+				Leer filas
+				Escribir "Columnas:"
+				Leer columnas
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Escribir "Valor [",i,",",j,"]:"
+						Leer matriz[i,j]
+					FinPara
+				FinPara
+				
+				resultadoR <- matriz[1,1]
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Si No (i=1 Y j=1) Entonces
+							resultadoR <- resultadoR - matriz[i,j]
+						FinSi
+					FinPara
+				FinPara
+				
+				Escribir "Resultado = ", resultadoR
+				
+			7:
+				Escribir "Filas:"
+				Leer filas
+				Escribir "Columnas:"
+				Leer columnas
+				
+				Escribir "Ingrese Matriz A"
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Leer A[i,j]
+					FinPara
+				FinPara
+				
+				Escribir "Ingrese Matriz B"
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Leer B[i,j]
+					FinPara
+				FinPara
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						C[i,j] <- A[i,j] + B[i,j]
+					FinPara
+				FinPara
+				
+				Escribir "Matriz Resultante"
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Escribir Sin Saltar C[i,j]," "
+					FinPara
+					Escribir ""
+				FinPara
+				
+			8:
+				Escribir "Filas:"
+				Leer filas
+				Escribir "Columnas:"
+				Leer columnas
+				
+				Escribir "Ingrese Matriz A"
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Leer A[i,j]
+					FinPara
+				FinPara
+				
+				Escribir "Ingrese Matriz B"
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Leer B[i,j]
+					FinPara
+				FinPara
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						C[i,j] <- A[i,j] - B[i,j]
+					FinPara
+				FinPara
+				
+				Escribir "Matriz Resultante"
+				
+				Para i <- 1 Hasta filas Hacer
+					Para j <- 1 Hasta columnas Hacer
+						Escribir Sin Saltar C[i,j]," "
+					FinPara
+					Escribir ""
+				FinPara
+				
+			9:
+				Escribir "Ingrese cantidad de filas:"
+				Leer n
+				
+				Para fila <- 1 Hasta n Hacer
+					
+					impares <- (fila * 2) - 1
+					contador <- impares
+					
+					Mientras contador >= 1 Hacer
+						Escribir Sin Saltar contador," "
+						contador <- contador - 2
+					FinMientras
+					
+					Escribir ""
+					
+				FinPara
+				
+			10:
+				Escribir "Ingrese tamaño:"
+				Leer n
+				
+				Para i <- 1 Hasta n Hacer
+					
+					Para j <- 1 Hasta n Hacer
+						
+						Si i=1 O i=n O j=1 O j=n Entonces
+							Escribir Sin Saltar "* "
+						SiNo
+							Escribir Sin Saltar "  "
+						FinSi
+						
+					FinPara
+					
+					Escribir ""
+					
+				FinPara
+				
+			11:
+				contador <- 0
+				sumaE <- 0
+				
+				Escribir "Ingrese numeros (-1 para terminar)"
+				
+				Leer num
+				
+				Mientras num <> -1 Y contador < 100 Hacer
+					
+					contador <- contador + 1
+					numeros[contador] <- num
+					sumaE <- sumaE + num
+					
+					Leer num
+					
+				FinMientras
+				
+				Si contador > 0 Entonces
+					
+					mayor <- numeros[1]
+					menor <- numeros[1]
+					
+					Para i <- 1 Hasta contador Hacer
+						
+						Si numeros[i] > mayor Entonces
+							mayor <- numeros[i]
+						FinSi
+						
+						Si numeros[i] < menor Entonces
+							menor <- numeros[i]
+						FinSi
+						
+					FinPara
+					
+					promedio <- sumaE / contador
+					
+					arriba <- 0
+					abajo <- 0
+					
+					Para i <- 1 Hasta contador Hacer
+						
+						Si numeros[i] > promedio Entonces
+							arriba <- arriba + 1
+						FinSi
+						
+						Si numeros[i] < promedio Entonces
+							abajo <- abajo + 1
+						FinSi
+						
+					FinPara
+					
+					Escribir "Suma: ", sumaE
+					Escribir "Promedio: ", promedio
+					Escribir "Mayor: ", mayor
+					Escribir "Menor: ", menor
+					Escribir "Arriba del promedio: ", arriba
+					Escribir "Debajo del promedio: ", abajo
+					
+				SiNo
+					
+					Escribir "No ingreso numeros"
+					
+				FinSi
+				
+			0:
+				Escribir "Programa finalizado"
+				
+			De Otro Modo:
+				Escribir "Opcion invalida"
+				
+		FinSegun
+		
+		Si opcion <> 0 Entonces
+			Escribir ""
+			Escribir "Presione una tecla para continuar..."
+			Esperar Tecla
+		FinSi
+		
+	Hasta Que opcion = 0
+	
+FinAlgoritmo
